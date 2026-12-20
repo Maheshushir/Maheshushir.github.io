@@ -195,12 +195,12 @@ export const CHANNEL = {
   name: 'Data, Unfiltered',
   tagline: 'Data and AI, explained in under a minute.',
   intro:
-    'Every week I take one real study or business story, draw it by hand and check it against the original source. It is the same skill the day job needs: find the number that matters and explain it to someone who doesn’t read SQL.',
+    'A new weekly series: one real study or business story, drawn by hand and checked against the original source. It uses the same skill the day job needs: find the number that matters and explain it to someone who doesn’t read SQL.',
   avatar: '/channel/avatar.webp',
   platforms: [
-    { key: 'youtube', label: 'YouTube', handle: '@maheshushir', href: 'https://www.youtube.com/@maheshushir', cta: 'Watch the Shorts' },
-    { key: 'instagram', label: 'Instagram', handle: '@maheshushir.data', href: 'https://www.instagram.com/maheshushir.data/', cta: 'Follow the Reels' },
-    { key: 'linkedin', label: 'LinkedIn', handle: 'mahesh-ushir', href: 'https://www.linkedin.com/in/mahesh-ushir/', cta: 'Read the posts' },
+    { key: 'youtube', label: 'YouTube', handle: '@maheshushir', href: 'https://www.youtube.com/@maheshushir', cta: 'Subscribe on YouTube' },
+    { key: 'instagram', label: 'Instagram', handle: '@maheshushir.data', href: 'https://www.instagram.com/maheshushir.data/', cta: 'Follow on Instagram' },
+    { key: 'linkedin', label: 'LinkedIn', handle: 'mahesh-ushir', href: 'https://www.linkedin.com/in/mahesh-ushir/', cta: 'Follow on LinkedIn' },
   ],
   episodes: [
     { slug: 'decoy', topic: 'Pricing', title: 'The option nobody picked did the real work', lesson: 'Look for the option that never sells, and ask what it’s quietly selling instead.' },
