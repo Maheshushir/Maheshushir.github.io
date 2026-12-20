@@ -60,7 +60,7 @@ const CaseStudy: React.FC<{ project: Project }> = ({ project }) => {
 
           <header className="mt-12 md:mt-20">
             <p className="label text-muted">
-              <span className="text-accent">Case study {String(i + 1).padStart(2, '0')}</span> · {project.category}
+              <span className="text-accent-ink">Case study {String(i + 1).padStart(2, '0')}</span> · {project.category}
             </p>
             <h1 id="cs-title" className="mt-6 text-display font-medium">
               <SplitWords immediate delay={0.1} text={project.title} />
@@ -125,7 +125,7 @@ const CaseStudy: React.FC<{ project: Project }> = ({ project }) => {
               <ol className="grid gap-x-10 sm:grid-cols-2">
                 {cs.approach.map((s, k) => (
                   <Reveal as="li" key={s.title} delay={0.05 * k} className="border-t border-line py-6 first:border-t-0 sm:[&:nth-child(2)]:border-t-0">
-                    <p className="font-mono text-xs text-accent">Step {k + 1}</p>
+                    <p className="font-mono text-xs text-accent-ink">Step {k + 1}</p>
                     <h3 className="mt-3 text-xl font-medium tracking-[-0.02em]">{s.title}</h3>
                     <p className="mt-2 leading-relaxed text-muted">{s.text}</p>
                   </Reveal>
@@ -143,7 +143,7 @@ const CaseStudy: React.FC<{ project: Project }> = ({ project }) => {
                       delay={0.05 * k}
                       className="grid gap-3 border-t border-line py-7 first:border-t-0 first:pt-0 md:grid-cols-9 md:gap-8"
                     >
-                      <p className="text-[clamp(1.75rem,3.4vw,3rem)] leading-none font-medium tracking-[-0.04em] text-accent tabular-nums md:col-span-4">
+                      <p className="text-[clamp(1.75rem,3.4vw,3rem)] leading-none font-medium tracking-[-0.04em] text-accent-ink tabular-nums md:col-span-4">
                         {f.figure}
                       </p>
                       <p className="leading-relaxed text-muted md:col-span-5">{f.text}</p>

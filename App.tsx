@@ -7,6 +7,7 @@ import About from '@/components/About';
 import Expertise from '@/components/Expertise';
 import Projects from '@/components/Projects';
 import Experience from '@/components/Experience';
+import Channel from '@/components/Channel';
 import Contact, { Footer } from '@/components/Contact';
 import CaseStudy from '@/components/CaseStudy';
 import { Button } from '@/components/primitives';
@@ -27,6 +28,7 @@ function Home() {
       <Expertise />
       <Projects />
       <Experience />
+      <Channel />
       <Contact />
     </main>
   );

@@ -6,7 +6,7 @@ export const SITE_URL = 'https://maheshushir.online';
 
 export const PROFILE = {
   name: 'Mahesh Ushir',
-  role: 'Data Analyst & Strategist',
+  role: 'Data Analyst · Consumer & E-commerce',
   location: 'Pune, India',
   availability: 'Open to Data Analyst roles',
   photo: '/mahesh-ushir.webp',
@@ -19,6 +19,8 @@ export const CONTACT = {
   phone: '+91 7796463777',
   linkedin: 'https://www.linkedin.com/in/mahesh-ushir/',
   github: 'https://github.com/maheshushir',
+  youtube: 'https://www.youtube.com/@maheshushir',
+  instagram: 'https://www.instagram.com/maheshushir.data/',
 };
 
 export const NAV = [
@@ -27,6 +29,7 @@ export const NAV = [
   { label: 'Expertise', id: 'expertise' },
   { label: 'Projects', id: 'projects' },
   { label: 'Experience', id: 'experience' },
+  { label: 'Channel', id: 'channel' },
   { label: 'Contact', id: 'contact' },
 ] as const;
 
@@ -63,6 +66,45 @@ export type BuildDataset = {
 };
 
 export const HERO_BUILDS: BuildDataset[] = [
+  {
+    name: 'Retail',
+    file: 'superstore_orders.csv',
+    rows: '9,994 order lines',
+    columns: ['order_date', 'sub_category', 'discount', 'qty', 'profit'],
+    raw: [
+      { cells: ['11/8/2016', 'Bookcases', '0%', '2', '$41.91'] },
+      { cells: ['06-12-2016', 'Labels', '0%', '2', '$6.87'], issue: 'mixed date format' },
+      { cells: ['10/11/2015', 'Tables', '45%', '5', '-$383.03'] },
+      { cells: ['4/15/2017', 'Binders', '20%', '3', '$5.78'] },
+      { cells: ['05-04-2014', 'Phones', '20%', '3', '$34.47'], issue: 'mixed date format' },
+      { cells: ['12/27/2016', 'Chairs', '30%', '9', '-$15.22'] },
+    ],
+    removed: '4,042 dates re-parsed and checked',
+    kpis: [
+      { value: 9994, label: 'Order lines audited' },
+      { value: 135364, prefix: '$', label: 'Lost past 20% off' },
+      { value: 47, prefix: '+', suffix: '%', label: 'Profit if capped' },
+    ],
+    charts: [
+      {
+        title: 'Lines sold at a loss',
+        bars: [
+          { label: '11–20% off', value: 14, display: '14%' },
+          { label: '21–30% off', value: 92, display: '92%', highlight: true },
+        ],
+      },
+      {
+        title: 'Total profit',
+        bars: [
+          { label: 'Today', value: 286409, display: '$286K' },
+          { label: 'Capped at 20%', value: 421773, display: '$422K', highlight: true },
+        ],
+      },
+    ],
+    insight: 'Discounts past 20% sell no extra units. Capping them lifts profit by 47%.',
+    source: 'Retail Discount & Margin Analysis',
+    href: '/work/superstore-retail-margin',
+  },
   {
     name: 'NYC Taxi',
     file: 'yellow_tripdata_2024_q1.parquet',
@@ -142,47 +184,33 @@ export const HERO_BUILDS: BuildDataset[] = [
     source: 'Bank Analytics',
     href: '/work/bank-analytics',
   },
-  {
-    name: 'UEFA EURO',
-    file: 'euro_1960_2024.xlsx',
-    rows: '17 tournaments',
-    columns: ['edition', 'stage', 'match', 'score'],
-    raw: [
-      { cells: ['2024', 'Final', 'ESP – ENG', '2–1'] },
-      { cells: ['1972', 'Final', 'W. Germany – URS', '3–0'], issue: 'inconsistent team name' },
-      { cells: ['2016', 'Final', 'POR – FRA', '1–0'] },
-      { cells: ['2024', 'Final', 'ESP – ENG', '2–1'], issue: 'duplicate match' },
-      { cells: ['2020', 'Final', 'ITA – ENG', '1–1'] },
-      { cells: ['1968', 'Final', 'ITA – YUG', ' 1-1 '], issue: 'malformed score' },
-    ],
-    removed: 'Cleaned and modelled in Power BI',
-    kpis: [
-      { value: 17, label: 'Tournaments' },
-      { value: 634.2, decimals: 2, suffix: 'K', label: 'Avg attendance' },
-      { value: 44.61, decimals: 2, label: 'Avg goals per EURO' },
-    ],
-    charts: [
-      {
-        title: 'Total attendance',
-        bars: [
-          { label: 'Average', value: 0.634, display: '634K' },
-          { label: 'EURO 2016', value: 2.4, display: '2.4M' },
-          { label: 'EURO 2024', value: 2.7, display: '2.7M', highlight: true },
-        ],
-      },
-      {
-        title: 'Goals in a tournament',
-        bars: [
-          { label: 'EURO 1968', value: 7, display: '7' },
-          { label: 'EURO 2020', value: 142, display: '142', highlight: true },
-        ],
-      },
-    ],
-    insight: 'EURO 2024 drew 2.7M fans, the biggest crowd of any edition.',
-    source: 'UEFA EURO dashboard',
-    href: '/work/uefa-euro-dashboard',
-  },
 ];
+
+// "Data, Unfiltered": short hand-drawn videos on how data and AI behave in the
+// real world. Each episode closes on the lesson a business team should take
+// from it; that line is quoted here from the episode script.
+export type Episode = { slug: string; title: string; lesson: string; topic: string };
+
+export const CHANNEL = {
+  name: 'Data, Unfiltered',
+  tagline: 'Data and AI, explained in under a minute.',
+  intro:
+    'Every week I take one real study or business story, draw it by hand and check it against the original source. It is the same skill the day job needs: find the number that matters and explain it to someone who doesn’t read SQL.',
+  avatar: '/channel/avatar.webp',
+  platforms: [
+    { key: 'youtube', label: 'YouTube', handle: '@maheshushir', href: 'https://www.youtube.com/@maheshushir', cta: 'Watch the Shorts' },
+    { key: 'instagram', label: 'Instagram', handle: '@maheshushir.data', href: 'https://www.instagram.com/maheshushir.data/', cta: 'Follow the Reels' },
+    { key: 'linkedin', label: 'LinkedIn', handle: 'mahesh-ushir', href: 'https://www.linkedin.com/in/mahesh-ushir/', cta: 'Read the posts' },
+  ],
+  episodes: [
+    { slug: 'decoy', topic: 'Pricing', title: 'The option nobody picked did the real work', lesson: 'Look for the option that never sells, and ask what it’s quietly selling instead.' },
+    { slug: 'jam', topic: 'Retail', title: 'The famous jam study might be wrong', lesson: 'Test choice on your own customers before cutting the range.' },
+    { slug: 'wine', topic: 'Pricing', title: 'Same wine, two prices. Which tasted better?', lesson: 'Test price as part of the product, not just a number on a margin sheet.' },
+    { slug: 'zillow', topic: 'Forecasting', title: 'An algorithm bought 10,000 houses', lesson: 'Size the bet to how wrong the model has been before, not how sure it sounds today.' },
+    { slug: 'fly-book', topic: 'Marketplaces', title: 'A book about flies cost $23 million on Amazon', lesson: 'Put a ceiling and a human alert on every automated price.' },
+    { slug: 'benford', topic: 'Data quality', title: '1 in 3 numbers start with a 1', lesson: 'If invented numbers look too even, that’s where you dig.' },
+  ] satisfies Episode[],
+};
 
 export const ABOUT = {
   intro:
@@ -310,52 +338,44 @@ export type Project = {
 
 export const FEATURED: Project[] = [
   {
-    slug: 'bank-analytics',
-    title: 'Bank Analytics',
-    category: 'Credit risk · BI',
+    slug: 'superstore-retail-margin',
+    title: 'Retail Discount & Margin Analysis',
+    category: 'Retail analytics · Pricing',
     problem:
-      'A lender needs one view of its loan book: how much is lent, funded and repaid, and where risk concentrates by grade, state and borrower profile.',
+      'A retailer discounts heavily to move volume. The question a commercial team actually needs answered: which discounts pay for themselves, and which just give margin away?',
     outcome:
-      'Reviewed loan repayment data across 30,000 accounts and surfaced the patterns that informed the risk-assessment strategy.',
-    stack: ['SQL', 'Power BI', 'Tableau', 'Excel'],
-    links: [{ label: 'GitHub', href: 'https://github.com/Maheshushir/Bank_Analytics' }],
+      'Found the break-even point at a 20% discount. The 1,392 order lines discounted past it lose $135,364 and sell no extra units; capping discounts at 20% would lift total profit by 47%.',
+    stack: ['SQL', 'Python', 'DuckDB', 'AWS S3 · Glue · Athena', 'Parquet'],
+    links: [{ label: 'GitHub', href: 'https://github.com/Maheshushir/superstore-cloud-analytics' }],
     cover: {
-      src: '/work/bank-analytics-powerbi.webp',
-      alt: 'Bank Analytics Power BI dashboard showing $444.54M loan amount, $433.80M funded, $530.32M revolving balance, year-wise loan growth, revolving balance by grade and loan status by state.',
-      width: 1001,
-      height: 561,
+      src: '/work/superstore-discount-cliff.webp', matte: true,
+      alt: 'Profit margin by discount band, falling from +29.5% at no discount to -119.2% above 50%, while units per order line stay flat.',
+      width: 1131,
+      height: 990,
     },
     facts: [
-      { value: '$444.54M', label: 'Loan amount' },
-      { value: '$433.80M', label: 'Funded amount' },
-      { value: '$530.32M', label: 'Revolving balance' },
+      { value: '$135,364', label: 'Lost past a 20% discount' },
+      { value: '+47%', label: 'Profit if discounts are capped' },
+      { value: '9,994', label: 'Order lines audited' },
     ],
     caseStudy: {
       context:
-        'Loan-level bank data covering loan purpose, grade and sub-grade, home ownership, verification status, state and repayment status for roughly 30,000 accounts. The work ran in four phases, each in a different tool, so the same KPIs were checked against each other.',
+        'The Sample Superstore dataset: 9,994 order lines across four years, four regions and 17 sub-categories. Built as a retail pipeline from raw CSV to a cleaned star schema and a partitioned Parquet lake, with the same ten SQL analyses written to run on AWS Athena and checked locally on DuckDB.',
       approach: [
-        { title: 'Excel', text: 'Cleaned and prepared the loan and customer data, and built a first interactive dashboard of the key metrics.' },
-        { title: 'SQL', text: 'Extracted the KPIs with SQL queries: loan performance, funded versus requested amounts, repayment and customer behaviour.' },
-        { title: 'Power BI', text: 'Built the interactive dashboard: slicers for home ownership, loan status and month, with drill-downs by grade, state and year.' },
-        { title: 'Tableau', text: 'Rebuilt the analysis as a Tableau workbook to highlight trends, patterns and outliers for a second audience.' },
+        { title: 'Audit', text: 'Found that both date columns mix two formats, the fingerprint of an Excel round-trip. Reading them day-first would shift 4,042 rows by up to eleven months, so the parse is validated against shipping mode on every run.' },
+        { title: 'Model', text: 'Cleaned and validated the rows into a star schema (four dimensions, one fact) and wrote it as Parquet partitioned by year and region.' },
+        { title: 'Analyse', text: 'Cut margin by discount band, sub-category, state and customer, at the order-line grain so a few large orders can’t hide the pattern.' },
+        { title: 'Check', text: 'The same SQL runs on two engines and the results are compared cell by cell, so the numbers in the recommendation are reproducible.' },
       ],
       findings: [
-        { figure: '$2.2M → $260.5M', text: 'Annual loan volume grows more than a hundredfold across the period on the dashboard.' },
-        { figure: '$160.89M', text: 'Grade B carries the largest revolving balance of any grade, ahead of A ($114.58M) and C ($109.97M).' },
-        { figure: '58.9%', text: 'Share of total payments that come from verified borrowers, against 41.1% from unverified ones.' },
-        { figure: '2.72K', text: 'Texas leads the state-wise loan-status count, roughly double the next state, Virginia (1.40K).' },
+        { figure: '20%', text: 'Break-even discount. Margin is +11.6% at 11–20% off and −10.1% at 21–30% off; 92% of lines past 20% lose money.' },
+        { figure: '3.74–3.97', text: 'Units per order line stay flat across every discount band. The deep discounts buy no extra volume.' },
+        { figure: '15×', text: 'The ten worst states average a 32.0% discount; the ten best, 2.1%. Texas alone loses $25,729.' },
+        { figure: '49.9%', text: 'Share of customers needed to reach 80% of revenue. There is no small set of whales, so retention spend has to be broad.' },
       ],
       outcome:
-        'A single loan-book view that risk teams can slice by grade, state, ownership and verification, with KPIs reconciled across Excel, SQL, Power BI and Tableau. The delinquency patterns it surfaced informed the risk-assessment strategy.',
-      gallery: [
-        {
-          src: '/work/bank-analytics-powerbi.webp',
-          alt: 'Full Bank Analytics Power BI dashboard.',
-          width: 1001,
-          height: 561,
-          caption: 'Power BI dashboard: KPIs, year-wise volume, grade-wise revolving balance, verification split, state-wise loan status and home ownership.',
-        },
-      ],
+        'A clear recommendation for a commercial team: cap discounts at 20%. Bringing the loss-making lines to break-even raises profit from $286,409 to $421,773 without selling a single extra unit.',
+      gallery: [],
     },
   },
   {
@@ -437,6 +457,55 @@ export const FEATURED: Project[] = [
     },
   },
   {
+    slug: 'bank-analytics',
+    title: 'Bank Analytics',
+    category: 'Credit risk · BI',
+    problem:
+      'A lender needs one view of its loan book: how much is lent, funded and repaid, and where risk concentrates by grade, state and borrower profile.',
+    outcome:
+      'Reviewed loan repayment data across 30,000 accounts and surfaced the patterns that informed the risk-assessment strategy.',
+    stack: ['SQL', 'Power BI', 'Tableau', 'Excel'],
+    links: [{ label: 'GitHub', href: 'https://github.com/Maheshushir/Bank_Analytics' }],
+    cover: {
+      src: '/work/bank-analytics-powerbi.webp',
+      alt: 'Bank Analytics Power BI dashboard showing $444.54M loan amount, $433.80M funded, $530.32M revolving balance, year-wise loan growth, revolving balance by grade and loan status by state.',
+      width: 1001,
+      height: 561,
+    },
+    facts: [
+      { value: '$444.54M', label: 'Loan amount' },
+      { value: '$433.80M', label: 'Funded amount' },
+      { value: '$530.32M', label: 'Revolving balance' },
+    ],
+    caseStudy: {
+      context:
+        'Loan-level bank data covering loan purpose, grade and sub-grade, home ownership, verification status, state and repayment status for roughly 30,000 accounts. The work ran in four phases, each in a different tool, so the same KPIs were checked against each other.',
+      approach: [
+        { title: 'Excel', text: 'Cleaned and prepared the loan and customer data, and built a first interactive dashboard of the key metrics.' },
+        { title: 'SQL', text: 'Extracted the KPIs with SQL queries: loan performance, funded versus requested amounts, repayment and customer behaviour.' },
+        { title: 'Power BI', text: 'Built the interactive dashboard: slicers for home ownership, loan status and month, with drill-downs by grade, state and year.' },
+        { title: 'Tableau', text: 'Rebuilt the analysis as a Tableau workbook to highlight trends, patterns and outliers for a second audience.' },
+      ],
+      findings: [
+        { figure: '$2.2M → $260.5M', text: 'Annual loan volume grows more than a hundredfold across the period on the dashboard.' },
+        { figure: '$160.89M', text: 'Grade B carries the largest revolving balance of any grade, ahead of A ($114.58M) and C ($109.97M).' },
+        { figure: '58.9%', text: 'Share of total payments that come from verified borrowers, against 41.1% from unverified ones.' },
+        { figure: '2.72K', text: 'Texas leads the state-wise loan-status count, roughly double the next state, Virginia (1.40K).' },
+      ],
+      outcome:
+        'A single loan-book view that risk teams can slice by grade, state, ownership and verification, with KPIs reconciled across Excel, SQL, Power BI and Tableau. The delinquency patterns it surfaced informed the risk-assessment strategy.',
+      gallery: [
+        {
+          src: '/work/bank-analytics-powerbi.webp',
+          alt: 'Full Bank Analytics Power BI dashboard.',
+          width: 1001,
+          height: 561,
+          caption: 'Power BI dashboard: KPIs, year-wise volume, grade-wise revolving balance, verification split, state-wise loan status and home ownership.',
+        },
+      ],
+    },
+  },
+  {
     slug: 'uefa-euro-dashboard',
     title: 'UEFA EURO 1960–2024',
     category: 'Sports analytics · Freelance',
@@ -497,16 +566,6 @@ export const ARCHIVE: Project[] = [
     stack: ['SQL', 'DuckDB', 'Recursive CTE'],
     links: [{ label: 'GitHub', href: 'https://github.com/Maheshushir/imdb-sql-portfolio' }],
     cover: { src: '/work/imdb-bacon-numbers.webp', matte: true, alt: 'Distribution of Bacon numbers across actors.', width: 1131, height: 687 },
-  },
-  {
-    slug: 'superstore-cloud-analytics',
-    title: 'Superstore Cloud Analytics',
-    category: 'Cloud analytics',
-    problem: '',
-    outcome: 'Retail analytics designed for AWS S3, Glue and Athena with a DuckDB engine-parity harness. Found $135K of margin lost to discounts above 20%.',
-    stack: ['AWS S3', 'Glue', 'Athena', 'SQL', 'DuckDB'],
-    links: [{ label: 'GitHub', href: 'https://github.com/Maheshushir/superstore-cloud-analytics' }],
-    cover: { src: '/work/superstore-discount-cliff.webp', matte: true, alt: 'Profit margin falling off a cliff as discount passes 20%.', width: 1131, height: 990 },
   },
   {
     slug: 'netflix-elt-data-cleaning',

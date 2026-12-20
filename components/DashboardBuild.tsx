@@ -87,9 +87,9 @@ function RawTable({ ds, phase }: { ds: BuildDataset; phase: number }) {
           <motion.p
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-4 flex items-center gap-2 text-accent"
+            className="mt-4 flex items-center gap-2 text-accent-ink"
           >
-            <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+            <span aria-hidden className="size-1.5 rounded-full bg-coral" />
             {ds.removed} · totals reconcile to source
           </motion.p>
         )}
@@ -108,7 +108,7 @@ function Dashboard({ ds, phase, reduced }: { ds: BuildDataset; phase: number; re
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE, delay: i * 0.08 }}
-            className="rounded-xl border border-line bg-ink/60 p-2.5 md:p-3.5"
+            className="rounded-xl border border-line bg-ink p-2.5 md:p-3.5"
           >
             <AnimatedCounter
               value={phase >= 3 ? k.value : 0}
@@ -127,7 +127,7 @@ function Dashboard({ ds, phase, reduced }: { ds: BuildDataset; phase: number; re
         {ds.charts.map((c, ci) => {
           const max = Math.max(...c.bars.map((b) => b.value));
           return (
-            <div key={c.title} className="rounded-xl border border-line bg-ink/60 p-3 md:p-4">
+            <div key={c.title} className="rounded-xl border border-line bg-ink p-3 md:p-4">
               <p className="label text-faint">{c.title}</p>
               <ul className="mt-3 space-y-2">
                 {c.bars.map((b, bi) => (
@@ -136,12 +136,12 @@ function Dashboard({ ds, phase, reduced }: { ds: BuildDataset; phase: number; re
                     <span className="flex items-center gap-2">
                       <motion.span
                         aria-hidden
-                        className={cn('h-3 rounded-sm', b.highlight ? 'bg-accent' : 'bg-fg/25')}
+                        className={cn('h-3 rounded-sm', b.highlight ? 'bg-coral' : 'bg-sketch/45')}
                         initial={{ width: 0 }}
                         animate={{ width: phase >= 4 ? `${Math.max(4, (b.value / max) * 62)}%` : 0 }}
                         transition={{ duration: reduced ? 0 : 0.8, ease: EASE, delay: reduced ? 0 : ci * 0.2 + bi * 0.08 }}
                       />
-                      <span className={cn('shrink-0 tabular-nums', b.highlight ? 'text-accent' : 'text-muted')}>
+                      <span className={cn('shrink-0 tabular-nums', b.highlight ? 'text-accent-ink' : 'text-muted')}>
                         {b.display}
                       </span>
                     </span>
@@ -159,10 +159,10 @@ function Dashboard({ ds, phase, reduced }: { ds: BuildDataset; phase: number; re
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
-            className="mt-auto flex flex-col gap-2 rounded-xl border border-accent/50 bg-accent/[0.07] p-3 sm:flex-row sm:items-center sm:justify-between md:p-4"
+            className="mt-auto flex flex-col gap-2 rounded-xl border border-accent bg-accent/25 p-3 sm:flex-row sm:items-center sm:justify-between md:p-4"
           >
             <p className="text-sm leading-snug text-fg md:text-[0.9375rem]">
-              <span className="label mr-2 text-accent">Insight</span>
+              <span className="label mr-2 text-accent-ink">Insight</span>
               {ds.insight}
             </p>
             <a
@@ -171,7 +171,7 @@ function Dashboard({ ds, phase, reduced }: { ds: BuildDataset; phase: number; re
               className="group inline-flex min-h-10 shrink-0 items-center gap-2 text-sm font-medium text-fg underline-offset-4 hover:underline"
             >
               See the case study
-              <ArrowRight aria-hidden size={15} className="text-accent transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight aria-hidden size={15} className="text-accent-ink transition-transform group-hover:translate-x-0.5" />
             </a>
           </motion.div>
         )}
@@ -216,7 +216,7 @@ export default function DashboardBuild() {
   return (
     <div
       ref={ref}
-      className="overflow-hidden rounded-2xl border border-line bg-ink-2/90 shadow-[0_40px_120px_-40px_rgba(200,240,60,0.18)] backdrop-blur-md"
+      className="overflow-hidden rounded-2xl border border-line bg-ink-2/90 shadow-[0_30px_80px_-40px_rgba(30,33,40,0.25)] backdrop-blur-md"
     >
       {/* Window bar: file or dashboard name, and the datasets to build from */}
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line px-3 py-2.5 md:px-4">
@@ -271,7 +271,7 @@ export default function DashboardBuild() {
             <li key={s} className="flex-1" aria-current={i === at ? 'step' : undefined}>
               <span className="block h-1 overflow-hidden rounded-full bg-fg/10">
                 <motion.span
-                  className="block h-full bg-accent"
+                  className="block h-full bg-coral"
                   initial={false}
                   animate={{ width: i <= at ? '100%' : '0%' }}
                   transition={{ duration: reduced ? 0 : 0.5, ease: EASE }}

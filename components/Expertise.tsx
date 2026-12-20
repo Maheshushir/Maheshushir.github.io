@@ -29,7 +29,7 @@ const Expertise: React.FC = () => {
             >
               {/* Phones: number sits inline with the title. From md the wrapper dissolves into the grid. */}
               <div className="flex items-baseline gap-3 md:contents">
-                <span className="font-mono text-xs text-accent md:col-span-1 md:pt-3">
+                <span className="font-mono text-xs text-accent-ink md:col-span-1 md:pt-3">
                   0{i + 1}
                 </span>
                 <div className="md:col-span-5">

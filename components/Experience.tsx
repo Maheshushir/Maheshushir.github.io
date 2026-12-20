@@ -9,7 +9,7 @@ const tile = 'flex size-12 shrink-0 items-center justify-center rounded-xl font-
 // Company marks: Quora's real logo; monograms for firms without a public mark.
 const BADGES: Record<string, React.ReactNode> = {
   'HyperScale Leaders Tribe': <span className={`${tile} bg-accent text-paper-fg`}>HS</span>,
-  'AI Variant': <span className={`${tile} bg-paper-fg text-accent`}>AV</span>,
+  'AI Variant': <span className={`${tile} bg-paper-fg text-accent-ink`}>AV</span>,
   'Independent / Quora': (
     <span className={`${tile} border border-paper-line bg-white`}>
       <BrandMark name="quora" size={22} />

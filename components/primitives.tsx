@@ -142,7 +142,7 @@ export function Button({
 }: ButtonProps) {
   const isExternal = external ?? href.startsWith('http');
   const solid =
-    tone === 'dark' ? 'bg-fg text-ink hover:bg-white' : 'bg-paper-fg text-paper hover:bg-black';
+    tone === 'dark' ? 'bg-fg text-ink hover:bg-fg/85' : 'bg-paper-fg text-paper hover:bg-black';
   const outline =
     tone === 'dark'
       ? 'border border-line text-fg hover:border-fg'

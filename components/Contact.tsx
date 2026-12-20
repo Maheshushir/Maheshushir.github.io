@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUp, ArrowUpRight, Check, Copy, FileText, Github, Linkedin, Mail, Phone } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, Copy, FileText, Github, Instagram, Linkedin, Mail, Phone, Youtube } from 'lucide-react';
 import { Reveal, SplitWords } from '@/components/primitives';
 import { CONTACT, PROFILE } from '@/lib/content';
 import { scrollToId } from '@/lib/router';
@@ -22,9 +22,11 @@ function useCopy() {
 const icon = { 'aria-hidden': true, size: 20, strokeWidth: 1.75 } as const;
 
 const CHANNELS = [
-  { label: 'LinkedIn', value: 'mahesh-ushir', href: CONTACT.linkedin, icon: <Linkedin {...icon} className="text-[#3B8FE0]" /> },
+  { label: 'LinkedIn', value: 'mahesh-ushir', href: CONTACT.linkedin, icon: <Linkedin {...icon} className="text-[#0A66C2]" /> },
   { label: 'GitHub', value: 'maheshushir', href: CONTACT.github, icon: <Github {...icon} className="text-fg" /> },
-  { label: 'Resume', value: 'View / download', href: PROFILE.resume, icon: <FileText {...icon} className="text-accent" /> },
+  { label: 'YouTube', value: '@maheshushir', href: CONTACT.youtube, icon: <Youtube {...icon} className="text-[#E62117]" /> },
+  { label: 'Instagram', value: '@maheshushir.data', href: CONTACT.instagram, icon: <Instagram {...icon} className="text-[#D6246E]" /> },
+  { label: 'Resume', value: 'View / download', href: PROFILE.resume, icon: <FileText {...icon} className="text-accent-ink" /> },
 ];
 
 // Round icon well used by every contact row.
@@ -43,7 +45,7 @@ const Contact: React.FC = () => {
     <section id="contact" className="bg-ink pt-20 md:pt-32" aria-labelledby="contact-title">
       <div className="shell">
         <Reveal className="label flex items-center gap-4 text-muted">
-          <span>(05)</span>
+          <span>(06)</span>
           <span>Contact</span>
           <span aria-hidden className="h-px flex-1 bg-line" />
         </Reveal>
@@ -55,13 +57,13 @@ const Contact: React.FC = () => {
         <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-12 md:gap-8">
           <Reveal className="md:col-span-5">
             <p className="max-w-[40ch] text-lead text-muted">
-              Have an opportunity, collaboration or interesting problem in mind? Let’s connect.
+              Hiring for consumer, retail or e-commerce analytics? Or have a messy dataset and a question? Let’s talk.
             </p>
           </Reveal>
 
           <Reveal delay={0.1} className="md:col-span-7">
             <p className="label mb-4 flex items-center gap-3 text-faint">
-              <span className="flex size-7 items-center justify-center rounded-full bg-accent text-ink">
+              <span className="flex size-7 items-center justify-center rounded-full bg-accent text-fg">
                 <Mail aria-hidden size={14} strokeWidth={2} />
               </span>
               Email
@@ -69,7 +71,7 @@ const Contact: React.FC = () => {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
               <a
                 href={`mailto:${CONTACT.email}`}
-                className="link-draw py-2 text-[clamp(1.375rem,3.2vw,2.75rem)] leading-tight font-medium tracking-[-0.035em] break-all transition-colors hover:text-accent lg:py-1"
+                className="link-draw py-2 text-[clamp(1.375rem,3.2vw,2.75rem)] leading-tight font-medium tracking-[-0.035em] break-all transition-colors hover:text-accent-ink lg:py-1"
               >
                 {CONTACT.email}
               </a>
@@ -124,7 +126,7 @@ const Contact: React.FC = () => {
                 >
                   <span className="flex items-center gap-4">
                     <Well>
-                      <Phone {...icon} className="text-accent" />
+                      <Phone {...icon} className="text-accent-ink" />
                     </Well>
                     <span>
                       <span className="label block text-faint">Phone</span>
@@ -158,9 +160,11 @@ export function Footer() {
             Rare UI
           </a>
         </p>
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center gap-x-6">
           <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-fg">LinkedIn</a>
           <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-fg">GitHub</a>
+          <a href={CONTACT.youtube} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-fg">YouTube</a>
+          <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-fg">Instagram</a>
           <button
             type="button"
             onClick={() => (window.location.pathname === '/' ? scrollToId('home') : window.scrollTo({ top: 0 }))}

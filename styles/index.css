@@ -5,30 +5,40 @@
    A monochrome base with one signal accent, one type system, one motion curve.
    ------------------------------------------------------------------ */
 @theme {
-  /* Ink (dark surfaces) */
-  --color-ink: #090909;
-  --color-ink-2: #141414;
-  --color-ink-3: #1c1c1c;
-  --color-line: #303030;
-  --color-fg: #f7f7f5;
-  --color-muted: #a1a1aa;
-  --color-faint: #8b8b94; /* 5.9:1 on ink, AA for 11px labels */
+  /* Page surfaces. Warm paper from the "Data, Unfiltered" channel brand, kept quiet
+     so the work reads first. (Token names date from the dark theme: "ink" is the
+     page background, "fg" is the text.) */
+  --color-ink: #fbf9f4;
+  --color-ink-2: #ffffff;
+  --color-ink-3: #efebe1;
+  --color-line: #e2ddd1;
+  --color-fg: #1e2128;
+  --color-muted: #555a64;
+  --color-faint: #686d77; /* 4.9:1 on the page, AA for 11px labels */
 
-  /* Accent: a highlighter lime. Text on ink; fills and marks on paper. */
-  --color-accent: #c8f03c;
-  --color-accent-ink: #3f5a00; /* accent for text on paper, 7.4:1 */
-  --color-flag: #ff6b5b; /* rows a validation rule rejects */
+  /* Brand accents: highlighter yellow for fills, coral for data that matters,
+     sketch blue for supporting series. */
+  --color-accent: #ffd84d;
+  --color-accent-ink: #b33a1b; /* coral deep enough for text, 5.6:1 */
+  --color-coral: #ff6b4a;
+  --color-sketch: #4da3ff;
+  --color-flag: #d6452a; /* rows a validation rule rejects */
 
-  /* Paper (light surfaces) */
-  --color-paper: #f7f7f5;
-  --color-paper-2: #ecece8;
-  --color-paper-line: #d4d4d0;
-  --color-paper-fg: #111111;
-  --color-paper-muted: #52525b;
+  /* Alternate band for section rhythm */
+  --color-paper: #f3efe5;
+  --color-paper-2: #ebe6da;
+  --color-paper-line: #dcd5c6;
+  --color-paper-fg: #1e2128;
+  --color-paper-muted: #50555f;
+
+  /* Ruled notebook lines, only in the channel section */
+  --color-rule: #cfe0f0;
+  --color-margin: #f2a7a0;
 
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-hand: "Caveat", "Segoe Print", cursive;
 
   /* Fluid type scale */
   --text-display: clamp(2.75rem, 8.6vw, 9.25rem);
@@ -57,6 +67,13 @@
   :root {
     --text-display: clamp(2.25rem, 11.6vw, 2.75rem);
   }
+}
+
+@font-face {
+  font-family: "Caveat";
+  src: url("/fonts/Caveat.woff") format("woff");
+  font-weight: 400 700;
+  font-display: swap;
 }
 
 @layer base {
@@ -138,13 +155,28 @@
     letter-spacing: -0.02em;
   }
 
-  /* Italic accent words in headings: lime type on ink, a highlighter stroke on paper */
+  /* Accent words in headings: a yellow highlighter stroke, as on the channel banner */
   .accent-word {
-    color: var(--color-accent);
-  }
-  .bg-paper .accent-word {
     color: inherit;
-    background: linear-gradient(transparent 58%, var(--color-accent) 58%, var(--color-accent) 92%, transparent 92%);
+    background: linear-gradient(transparent 56%, var(--color-accent) 56%, var(--color-accent) 92%, transparent 92%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Handwritten margin notes: the creative voice, used sparingly */
+  .hand {
+    font-family: var(--font-hand);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* Notebook paper for the channel section */
+  .ruled {
+    background-color: #fbf7ee;
+    background-image:
+      linear-gradient(90deg, transparent calc(var(--gutter) * 0.6), var(--color-margin) calc(var(--gutter) * 0.6), var(--color-margin) calc(var(--gutter) * 0.6 + 1.5px), transparent calc(var(--gutter) * 0.6 + 1.5px)),
+      repeating-linear-gradient(transparent 0 35px, var(--color-rule) 35px 36px);
   }
 
   /* Endless logo strip. The track holds the list twice and slides by half its width. */

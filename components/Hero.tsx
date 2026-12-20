@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import DashboardBuild from '@/components/DashboardBuild';
+import { SocialLinks } from '@/components/Social';
 import { Button, SplitWords } from '@/components/primitives';
 import { HERO_METRICS, PROFILE } from '@/lib/content';
 import { EASE } from '@/lib/motion';
@@ -62,8 +63,8 @@ const Hero: React.FC = () => {
               />
             </h1>
             <motion.p {...fade(0.6)} className="mt-6 max-w-[44ch] text-lead text-muted">
-              I take messy business data, prove it’s right, and turn it into dashboards and models
-              teams act on. Watch one build itself.
+              I help consumer brands see which customers, products and campaigns actually make them
+              money. SQL, Power BI and Python, checked back to source. Watch one build itself.
             </motion.p>
             <motion.div {...fade(0.75)} className="mt-8 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
               <Button href="/#projects" size="lg" className="justify-between xs:justify-start">
@@ -72,6 +73,9 @@ const Hero: React.FC = () => {
               <Button href={PROFILE.resume} variant="outline" className="justify-between bg-ink/80 xs:justify-start">
                 Download resume
               </Button>
+            </motion.div>
+            <motion.div {...fade(0.85)} className="mt-6">
+              <SocialLinks />
             </motion.div>
           </div>
 

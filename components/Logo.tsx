@@ -185,7 +185,7 @@ export function SkillIcon({ name, size = 15 }: { name: string; size?: number }) 
   if (!icon) return null;
   if (typeof icon === 'string') return <BrandMark name={icon} size={size} />;
   const Icon = icon;
-  return <Icon aria-hidden size={size} strokeWidth={1.75} className="shrink-0 text-accent" />;
+  return <Icon aria-hidden size={size} strokeWidth={1.75} className="shrink-0 text-accent-ink" />;
 }
 
 // The strip of tools in the hero, in the order a project usually meets them.
