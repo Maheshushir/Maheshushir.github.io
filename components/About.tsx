@@ -3,7 +3,6 @@ import { motion } from 'motion/react';
 import { Eye, Target, Trophy, Workflow, ShieldCheck } from 'lucide-react';
 import { Reveal, SectionHead } from '@/components/primitives';
 import { BrandMark } from '@/components/Logo';
-import CuriosityChart from '@/components/CuriosityChart';
 import { ABOUT, PROFILE } from '@/lib/content';
 import { EASE, VIEWPORT } from '@/lib/motion';
 
@@ -16,7 +15,7 @@ const STAT_ICONS = [
 
 const About: React.FC = () => {
   return (
-    <section id="about" className="bg-paper py-20 text-paper-fg md:py-32" aria-label="About">
+    <section id="about" className="bg-paper py-16 text-paper-fg md:py-32" aria-label="About">
       <div className="shell">
         <SectionHead index="01" label="About" title={'Beyond the\n*numbers.*'} />
 
@@ -60,10 +59,8 @@ const About: React.FC = () => {
           </div>
         </div>
 
-        <CuriosityChart />
-
         {/* How I work */}
-        <div className="mt-24 md:mt-36">
+        <div className="mt-16 md:mt-36">
           <Reveal className="label mb-8 flex items-center gap-4 text-paper-muted">
             <span>How I work</span>
             <span aria-hidden className="h-px flex-1 bg-paper-line" />
@@ -93,7 +90,7 @@ const About: React.FC = () => {
         </div>
 
         {/* Off the clock */}
-        <div className="mt-24 grid gap-12 border-t border-paper-line pt-10 md:mt-32 md:grid-cols-12 md:gap-8">
+        <div className="mt-16 grid gap-10 border-t border-paper-line pt-10 md:mt-32 md:grid-cols-12 md:gap-8">
           <Reveal className="md:col-span-4">
             <p className="label text-paper-muted">Off the clock</p>
             <p className="mt-4 max-w-[34ch] leading-relaxed text-paper-muted">
@@ -114,7 +111,7 @@ const About: React.FC = () => {
           </dl>
         </div>
 
-        <Reveal className="mt-24 md:mt-32">
+        <Reveal className="mt-16 md:mt-32">
           <blockquote className="mx-auto max-w-4xl text-center">
             <p className="serif text-[clamp(1.75rem,4vw,3.5rem)] leading-[1.1]">“{ABOUT.quote.text}”</p>
             <footer className="label mt-6 text-paper-muted">{ABOUT.quote.by}</footer>

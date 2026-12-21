@@ -100,7 +100,11 @@ const CaseStudy: React.FC<{ project: Project }> = ({ project }) => {
           </header>
 
           <div className="mt-14 md:mt-20">
-            {project.cover ? <Shot image={project.cover} eager className="group" /> : <DatasetPanel />}
+            {project.cover ? (
+              <a href={project.cover.src} target="_blank" rel="noopener noreferrer" className="group block" aria-label="Open the chart full size (new tab)">
+                <Shot image={project.cover} eager />
+              </a>
+            ) : <DatasetPanel />}
           </div>
 
           {project.facts && (
@@ -164,7 +168,9 @@ const CaseStudy: React.FC<{ project: Project }> = ({ project }) => {
                 <div className="grid gap-12">
                   {cs.gallery.map((img) => (
                     <figure key={img.src} className="group">
-                      <Shot image={img} />
+                      <a href={img.src} target="_blank" rel="noopener noreferrer" className="block" aria-label="Open image full size (new tab)">
+                        <Shot image={img} />
+                      </a>
                       {img.caption && <figcaption className="mt-4 max-w-[60ch] text-sm text-muted">{img.caption}</figcaption>}
                     </figure>
                   ))}

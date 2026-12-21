@@ -22,7 +22,7 @@ const TILT = [-1.2, 0.8, -0.6, 1, -0.9, 0.6];
 
 const Channel: React.FC = () => {
   return (
-    <section id="channel" className="ruled relative overflow-hidden py-20 text-fg md:py-32" aria-labelledby="channel-title">
+    <section id="channel" className="ruled relative overflow-hidden py-16 text-fg md:py-32" aria-labelledby="channel-title">
       <div className="shell">
         <Reveal className="label flex items-center gap-4 opacity-70">
           <span>(05)</span>
@@ -92,6 +92,7 @@ const Channel: React.FC = () => {
         {/* Episodes: a sideways shelf on phones, a grid of pinned prints on wider screens */}
         <div className="mt-14 flex items-baseline justify-between gap-6 md:mt-20">
           <p className="label text-faint">First episodes · launching soon</p>
+          <p aria-hidden className="hand text-lg text-accent-ink sm:hidden">swipe →</p>
           <p className="hand hidden text-xl text-accent-ink sm:block">every fact checked against its original source ✓</p>
         </div>
         <ul className="bleed mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] pt-2 pb-6 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 xl:grid-cols-6 xl:gap-5">

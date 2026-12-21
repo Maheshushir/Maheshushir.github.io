@@ -5,6 +5,7 @@ import { NAV, PROFILE } from '@/lib/content';
 import { EASE } from '@/lib/motion';
 import { onInternalLink, usePathname } from '@/lib/router';
 import { cn } from '@/lib/utils';
+import { SocialLinks } from '@/components/Social';
 
 function useActiveSection(enabled: boolean) {
   const [active, setActive] = useState('home');
@@ -158,11 +159,11 @@ const Navbar: React.FC = () => {
                 </li>
               ))}
             </ul>
-            <div className="shell label flex justify-between border-t border-line py-6 text-muted">
+            <div className="shell label flex items-center justify-between border-t border-line py-4 text-muted">
               <a href={PROFILE.resume} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
                 Resume ↗
               </a>
-              <span>{PROFILE.location}</span>
+              <SocialLinks />
             </div>
           </motion.div>
         )}

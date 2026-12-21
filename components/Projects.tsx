@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal, SectionHead, TextLink } from '@/components/primitives';
@@ -79,14 +79,14 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
   const number = String(index + 1).padStart(2, '0');
 
   return (
-    <article className="border-t border-line py-12 md:py-24" aria-labelledby={`p-${project.slug}`}>
+    <article className="border-t border-line py-10 md:py-24" aria-labelledby={`p-${project.slug}`}>
       <Reveal className="label mb-6 flex items-center justify-between gap-4 text-faint md:mb-12">
         <span className="shrink-0 whitespace-nowrap">
           <span className="text-accent-ink">{number}</span> / {String(FEATURED.length).padStart(2, '0')}
         </span>
-        <span className="flex items-center gap-2 text-right">
+        <span className="flex min-w-0 items-center gap-2 text-right">
           <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent" />
-          {project.category}
+          <span className="truncate">{project.category}</span>
         </span>
       </Reveal>
 
@@ -126,7 +126,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
               <dl className="mt-8 grid gap-3 border-y border-line py-5 min-[360px]:grid-cols-3 min-[360px]:gap-4 md:mt-10">
                 {project.facts.map((f) => (
                   <div key={f.label} className="flex items-baseline justify-between gap-4 min-[360px]:flex-col min-[360px]:items-start min-[360px]:justify-start min-[360px]:gap-0">
-                    <dt className="label order-2 text-right text-faint min-[360px]:mt-2 min-[360px]:text-left md:tracking-[0.06em] xl:tracking-[0.12em]">{f.label}</dt>
+                    <dt className="label order-2 text-right text-[0.6875rem] tracking-[0.04em] text-faint min-[360px]:mt-2 min-[360px]:text-left md:text-label md:tracking-[0.06em] xl:tracking-[0.12em]">{f.label}</dt>
                     <dd className="-order-1 text-[clamp(1.0625rem,1.6vw,1.5rem)] font-medium tracking-[-0.03em] tabular-nums">
                       {f.value}
                     </dd>
@@ -135,8 +135,8 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
               </dl>
             )}
 
-            <div className="mt-8 md:mt-auto md:pt-10">
-              <ul className="flex flex-wrap gap-2" aria-label="Stack">
+            <div className="mt-6 md:mt-auto md:pt-10">
+              <ul className="flex flex-wrap gap-2 max-md:hidden" aria-label="Stack">
                 {project.stack.map((s) => (
                   <li key={s} className="flex items-center gap-2 rounded-full border border-line bg-ink-2 py-1 pr-3 pl-2.5 text-[0.8125rem] leading-6 text-muted">
                     <SkillIcon name={s} size={14} />
@@ -144,7 +144,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
                   </li>
                 ))}
               </ul>
-              <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 text-[0.9375rem]">
+              <div className="flex flex-wrap items-center gap-x-7 gap-y-3 text-[0.9375rem] md:mt-6">
                 <a
                   href={href}
                   onClick={onInternalLink}
@@ -167,7 +167,10 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
   );
 }
 
+const ARCHIVE_PHONE = 5;
+
 function Archive() {
+  const [all, setAll] = useState(false);
   return (
     <div className="mt-10 md:mt-20">
       <Reveal className="label mb-6 flex items-center gap-4 text-faint">
@@ -180,7 +183,7 @@ function Archive() {
           {ARCHIVE.map((p, i) => {
             const link = p.links[0];
             return (
-              <li key={p.slug}>
+              <li key={p.slug} className={cn(!all && i >= ARCHIVE_PHONE && 'max-md:hidden')}>
                 <a
                   href={link.href}
                   target="_blank"
@@ -203,6 +206,15 @@ function Archive() {
             );
           })}
         </ul>
+        {!all && ARCHIVE.length > ARCHIVE_PHONE && (
+          <button
+            type="button"
+            onClick={() => setAll(true)}
+            className="mt-2 flex min-h-12 w-full items-center justify-center rounded-full border border-line text-sm md:hidden"
+          >
+            Show {ARCHIVE.length - ARCHIVE_PHONE} more projects
+          </button>
+        )}
       </Reveal>
     </div>
   );
@@ -210,7 +222,7 @@ function Archive() {
 
 const Projects: React.FC = () => {
   return (
-    <section id="projects" className="bg-ink py-20 md:py-32" aria-label="Projects">
+    <section id="projects" className="bg-ink py-16 md:py-32" aria-label="Projects">
       <div className="shell">
         <SectionHead
           index="03"

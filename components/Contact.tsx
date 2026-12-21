@@ -42,7 +42,7 @@ const Contact: React.FC = () => {
   const { copied, copy } = useCopy();
 
   return (
-    <section id="contact" className="bg-ink pt-20 md:pt-32" aria-labelledby="contact-title">
+    <section id="contact" className="bg-ink pt-16 md:pt-32" aria-labelledby="contact-title">
       <div className="shell">
         <Reveal className="label flex items-center gap-4 text-muted">
           <span>(06)</span>
@@ -151,7 +151,7 @@ const Contact: React.FC = () => {
 
 export function Footer() {
   return (
-    <footer className="shell mt-24 md:mt-36">
+    <footer className="shell mt-16 md:mt-36">
       <div className="label flex flex-col gap-4 border-t border-line py-6 text-faint md:flex-row md:items-center md:justify-between md:py-5">
         <p>© {new Date().getFullYear()} {PROFILE.name}. {PROFILE.location}.</p>
         <p>

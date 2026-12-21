@@ -28,7 +28,8 @@ const Hero: React.FC = () => {
       <div className="shell relative z-10 flex flex-1 flex-col pt-28 pb-12 md:pt-32 lg:pt-28">
         <motion.div {...fade(0)} className="label flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-muted">
           <span>
-            {PROFILE.role} · {PROFILE.location}
+            {PROFILE.role}
+            <span className="hidden sm:inline"> · {PROFILE.location}</span>
           </span>
           <span className="flex items-center gap-2 text-fg">
             <span aria-hidden className="relative flex size-2">

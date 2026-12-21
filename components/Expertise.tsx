@@ -5,7 +5,7 @@ import { EXPERTISE } from '@/lib/content';
 
 const Expertise: React.FC = () => {
   return (
-    <section id="expertise" className="bg-ink py-20 md:py-28" aria-label="Expertise">
+    <section id="expertise" className="bg-ink py-16 md:py-28" aria-label="Expertise">
       <div className="shell">
         <SectionHead
           index="02"

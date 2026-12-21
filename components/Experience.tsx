@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import { GraduationCap } from 'lucide-react';
 import { Reveal, SectionHead } from '@/components/primitives';
 import { BrandMark } from '@/components/Logo';
@@ -22,6 +24,39 @@ const CERT_BADGES: Record<string, React.ReactNode> = {
   'IBM | NASSCOM': <span className="font-mono text-xs font-bold tracking-tight text-[#0F62FE]">IBM</span>,
 };
 
+// Phones show the first few highlights; the rest sit behind one tap. Wider screens show all.
+const PHONE_LIMIT = 4;
+function Highlights({ items }: { items: string[] }) {
+  const [open, setOpen] = useState(false);
+  const hidden = items.length - PHONE_LIMIT;
+  return (
+    <>
+      <ul className="mt-6 grid gap-3 md:mt-8 md:gap-4 lg:grid-cols-2 lg:gap-x-10">
+        {items.map((h, i) => (
+          <li
+            key={h}
+            className={cn('grid-cols-[1rem_1fr] leading-relaxed text-paper-muted md:grid', !open && i >= PHONE_LIMIT ? 'hidden' : 'grid')}
+          >
+            <span aria-hidden className="mt-[0.55em] size-1.5 rounded-full bg-accent ring-1 ring-paper-fg/30" />
+            <span>{h}</span>
+          </li>
+        ))}
+      </ul>
+      {hidden > 0 && (
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-paper-line px-4 text-sm md:hidden"
+        >
+          {open ? 'Show less' : `Show all ${items.length}`}
+          <ChevronDown aria-hidden size={15} className={cn('transition-transform', open && 'rotate-180')} />
+        </button>
+      )}
+    </>
+  );
+}
+
 function SubHead({ children }: { children: React.ReactNode }) {
   return (
     <Reveal className="label mb-6 flex items-center gap-4 text-paper-muted">
@@ -33,7 +68,7 @@ function SubHead({ children }: { children: React.ReactNode }) {
 
 const Experience: React.FC = () => {
   return (
-    <section id="experience" className="bg-paper py-20 text-paper-fg md:py-32" aria-label="Experience">
+    <section id="experience" className="bg-paper py-16 text-paper-fg md:py-32" aria-label="Experience">
       <div className="shell">
         <SectionHead index="04" label="Experience" title={'Where the work\n*happened.*'} />
 
@@ -42,7 +77,7 @@ const Experience: React.FC = () => {
             <Reveal
               as="li"
               key={job.company}
-              className="grid gap-6 border-t border-paper-line py-10 md:grid-cols-12 md:gap-8 md:py-14"
+              className="grid gap-5 border-t border-paper-line py-8 md:grid-cols-12 md:gap-8 md:py-14"
             >
               <div className="flex items-center gap-4 md:col-span-3 md:block">
                 <span aria-hidden className="md:mb-5 md:flex">{BADGES[job.company]}</span>
@@ -70,14 +105,7 @@ const Experience: React.FC = () => {
                   </ul>
                 )}
 
-                <ul className="mt-8 grid gap-4 lg:grid-cols-2 lg:gap-x-10">
-                  {job.highlights.map((h) => (
-                    <li key={h} className="grid grid-cols-[1rem_1fr] leading-relaxed text-paper-muted">
-                      <span aria-hidden className="mt-[0.55em] size-1.5 rounded-full bg-accent ring-1 ring-paper-fg/30" />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
+                <Highlights items={job.highlights} />
               </div>
             </Reveal>
           ))}

@@ -103,7 +103,7 @@ export function SectionHead({
   className?: string;
 }) {
   return (
-    <header className={cn('mb-12 md:mb-20', className)}>
+    <header className={cn('mb-10 md:mb-20', className)}>
       <Reveal className="label flex items-center gap-4 opacity-70">
         <span>({index})</span>
         <span>{label}</span>
