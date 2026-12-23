@@ -35,7 +35,7 @@ const Channel: React.FC = () => {
             <div className="flex items-center gap-4 md:gap-6">
               <motion.img
                 src={CHANNEL.avatar}
-                alt="Hand-drawn cartoon of Mahesh waving, the channel's avatar"
+                alt="Mahesh holding an open book, the channel's profile picture"
                 width={360}
                 height={360}
                 loading="lazy"

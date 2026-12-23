@@ -196,7 +196,7 @@ export const CHANNEL = {
   tagline: 'Data and AI, explained in under a minute.',
   intro:
     'A new weekly series: one real study or business story, drawn by hand and checked against the original source. It uses the same skill the day job needs: find the number that matters and explain it to someone who doesn’t read SQL.',
-  avatar: '/channel/avatar.webp',
+  avatar: '/channel/avatar-book.webp',
   platforms: [
     { key: 'youtube', label: 'YouTube', handle: '@mahesh_does_data', href: 'https://www.youtube.com/@mahesh_does_data', cta: 'Subscribe on YouTube' },
     { key: 'instagram', label: 'Instagram', handle: '@mahesh_does_data', href: 'https://www.instagram.com/mahesh_does_data/', cta: 'Follow on Instagram' },
