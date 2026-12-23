@@ -24,8 +24,8 @@ const icon = { 'aria-hidden': true, size: 20, strokeWidth: 1.75 } as const;
 const CHANNELS = [
   { label: 'LinkedIn', value: 'mahesh-ushir', href: CONTACT.linkedin, icon: <Linkedin {...icon} className="text-[#0A66C2]" /> },
   { label: 'GitHub', value: 'maheshushir', href: CONTACT.github, icon: <Github {...icon} className="text-fg" /> },
-  { label: 'YouTube', value: '@maheshushir', href: CONTACT.youtube, icon: <Youtube {...icon} className="text-[#E62117]" /> },
-  { label: 'Instagram', value: '@maheshushir.data', href: CONTACT.instagram, icon: <Instagram {...icon} className="text-[#D6246E]" /> },
+  { label: 'YouTube', value: '@mahesh_does_data', href: CONTACT.youtube, icon: <Youtube {...icon} className="text-[#E62117]" /> },
+  { label: 'Instagram', value: '@mahesh_does_data', href: CONTACT.instagram, icon: <Instagram {...icon} className="text-[#D6246E]" /> },
   { label: 'Resume', value: 'View / download', href: PROFILE.resume, icon: <FileText {...icon} className="text-accent-ink" /> },
 ];
 

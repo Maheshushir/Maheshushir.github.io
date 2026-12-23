@@ -19,8 +19,8 @@ export const CONTACT = {
   phone: '+91 7796463777',
   linkedin: 'https://www.linkedin.com/in/mahesh-ushir/',
   github: 'https://github.com/maheshushir',
-  youtube: 'https://www.youtube.com/@maheshushir',
-  instagram: 'https://www.instagram.com/maheshushir.data/',
+  youtube: 'https://www.youtube.com/@mahesh_does_data',
+  instagram: 'https://www.instagram.com/mahesh_does_data/',
 };
 
 export const NAV = [
@@ -198,8 +198,8 @@ export const CHANNEL = {
     'A new weekly series: one real study or business story, drawn by hand and checked against the original source. It uses the same skill the day job needs: find the number that matters and explain it to someone who doesn’t read SQL.',
   avatar: '/channel/avatar.webp',
   platforms: [
-    { key: 'youtube', label: 'YouTube', handle: '@maheshushir', href: 'https://www.youtube.com/@maheshushir', cta: 'Subscribe on YouTube' },
-    { key: 'instagram', label: 'Instagram', handle: '@maheshushir.data', href: 'https://www.instagram.com/maheshushir.data/', cta: 'Follow on Instagram' },
+    { key: 'youtube', label: 'YouTube', handle: '@mahesh_does_data', href: 'https://www.youtube.com/@mahesh_does_data', cta: 'Subscribe on YouTube' },
+    { key: 'instagram', label: 'Instagram', handle: '@mahesh_does_data', href: 'https://www.instagram.com/mahesh_does_data/', cta: 'Follow on Instagram' },
     { key: 'linkedin', label: 'LinkedIn', handle: 'mahesh-ushir', href: 'https://www.linkedin.com/in/mahesh-ushir/', cta: 'Follow on LinkedIn' },
   ],
   episodes: [
