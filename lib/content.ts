@@ -186,16 +186,16 @@ export const HERO_BUILDS: BuildDataset[] = [
   },
 ];
 
-// "Data, Unfiltered": short hand-drawn videos on how data and AI behave in the
-// real world. Each episode closes on the lesson a business team should take
-// from it; that line is quoted here from the episode script.
-export type Episode = { slug: string; title: string; lesson: string; topic: string };
+// "Data, Unfiltered": short videos on how data and AI behave in the real
+// world. The lesson line comes from the episode script. `out` is when the reel
+// goes live on Instagram; until then the card says "coming soon".
+export type Episode = { slug: string; title: string; lesson: string; topic: string; out: string };
 
 export const CHANNEL = {
   name: 'Data, Unfiltered',
-  tagline: 'Data and AI, explained in under a minute.',
+  tagline: 'Strange data stories. Real business lessons.',
   intro:
-    'A new weekly series: one real study or business story, drawn by hand and checked against the original source. It uses the same skill the day job needs: find the number that matters and explain it to someone who doesn’t read SQL.',
+    'A new series: one real study or business story, checked against the original source. It uses the same skill the day job needs: find the number that matters and explain it to someone who doesn’t read SQL.',
   avatar: '/channel/avatar-book.webp',
   platforms: [
     { key: 'youtube', label: 'YouTube', handle: '@mahesh_does_data', href: 'https://www.youtube.com/@mahesh_does_data', cta: 'Subscribe on YouTube' },
@@ -203,12 +203,12 @@ export const CHANNEL = {
     { key: 'linkedin', label: 'LinkedIn', handle: 'mahesh-ushir', href: 'https://www.linkedin.com/in/mahesh-ushir/', cta: 'Follow on LinkedIn' },
   ],
   episodes: [
-    { slug: 'decoy', topic: 'Pricing', title: 'The option nobody picked did the real work', lesson: 'Look for the option that never sells, and ask what it’s quietly selling instead.' },
-    { slug: 'jam', topic: 'Retail', title: 'The famous jam study might be wrong', lesson: 'Test choice on your own customers before cutting the range.' },
-    { slug: 'wine', topic: 'Pricing', title: 'Same wine, two prices. Which tasted better?', lesson: 'Test price as part of the product, not just a number on a margin sheet.' },
-    { slug: 'zillow', topic: 'Forecasting', title: 'An algorithm bought 10,000 houses', lesson: 'Size the bet to how wrong the model has been before, not how sure it sounds today.' },
-    { slug: 'fly-book', topic: 'Marketplaces', title: 'A book about flies cost $23 million on Amazon', lesson: 'Put a ceiling and a human alert on every automated price.' },
-    { slug: 'benford', topic: 'Data quality', title: '1 in 3 numbers start with a 1', lesson: 'If invented numbers look too even, that’s where you dig.' },
+    { slug: 'fly-book', topic: 'Marketplaces', title: 'A book about flies cost $23 million on Amazon', lesson: 'Put a ceiling and a human alert on every automated price.', out: '2026-12-23T19:30:00+05:30' },
+    { slug: 'zillow', topic: 'Forecasting', title: 'The algorithm bought too many houses', lesson: 'Size the bet to how wrong the model has been before, not how sure it sounds today.', out: '2026-12-24T19:30:00+05:30' },
+    { slug: 'popcorn', topic: 'Pricing', title: 'The option nobody buys is doing its job', lesson: 'Look for the option that never sells, and ask what it’s quietly selling instead.', out: '2026-12-25T19:30:00+05:30' },
+    { slug: 'jam', topic: 'Retail', title: 'The famous jam study didn’t repeat', lesson: 'Test choice on your own customers before cutting the range.', out: '2026-12-26T19:30:00+05:30' },
+    { slug: 'toyota', topic: 'Operations', title: 'Toyota copied a supermarket', lesson: 'Refill only what’s gone, and let each step pull from the one before it.', out: '2026-12-27T19:30:00+05:30' },
+    { slug: 'haggling', topic: 'Pricing', title: '150 years ago, shoppers haggled', lesson: 'We spent a century getting rid of haggling, then built software to bring it back.', out: '2026-12-28T19:30:00+05:30' },
   ] satisfies Episode[],
 };
 

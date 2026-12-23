@@ -20,6 +20,10 @@ const PLATFORM_ICON = {
 // A few degrees of tilt so the covers sit like prints pinned to the page.
 const TILT = [-1.2, 0.8, -0.6, 1, -0.9, 0.6];
 
+// Episodes go out on Instagram first.
+const INSTAGRAM = CHANNEL.platforms.find((p) => p.key === 'instagram')!;
+const isOut = (iso: string) => Date.now() >= Date.parse(iso);
+
 const Channel: React.FC = () => {
   return (
     <section id="channel" className="ruled relative overflow-hidden py-16 text-fg md:py-32" aria-labelledby="channel-title">
@@ -91,7 +95,7 @@ const Channel: React.FC = () => {
 
         {/* Episodes: a sideways shelf on phones, a grid of pinned prints on wider screens */}
         <div className="mt-14 flex items-baseline justify-between gap-6 md:mt-20">
-          <p className="label text-faint">First episodes · launching soon</p>
+          <p className="label text-faint">Latest episodes</p>
           <p aria-hidden className="hand text-lg text-accent-ink sm:hidden">swipe →</p>
           <p className="hand hidden text-xl text-accent-ink sm:block">every fact checked against its original source ✓</p>
         </div>
@@ -106,14 +110,14 @@ const Channel: React.FC = () => {
               transition={{ duration: 0.7, ease: EASE, delay: 0.06 * i }}
             >
               <a
-                href={CHANNEL.platforms[0].href}
+                href={INSTAGRAM.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group block rounded-lg border border-fg/15 bg-ink-2 p-2 shadow-[0_12px_30px_-18px_rgba(30,33,40,0.45)] transition-transform duration-300 ease-out-expo hover:-translate-y-1 hover:rotate-0"
               >
                 <span className="relative block overflow-hidden rounded-md">
                   <img
-                    src={`/channel/${e.slug}.webp`}
+                    src={`/channel/poster-${e.slug}.webp`}
                     alt={`Episode cover: ${e.title}`}
                     width={640}
                     height={800}
@@ -130,13 +134,13 @@ const Channel: React.FC = () => {
                 <span className="block px-1.5 pt-3 pb-1.5">
                   <span className="flex items-center justify-between gap-2">
                     <span className="label text-faint">{e.topic}</span>
-                    <span className="hand rounded-full bg-accent px-2 text-base leading-6 text-fg">upcoming</span>
+                    <span className="hand whitespace-nowrap rounded-full bg-accent px-2 text-base leading-6 text-fg">{isOut(e.out) ? 'watch' : 'coming soon'}</span>
                   </span>
                   <span className="mt-1.5 block text-[0.9375rem] leading-snug text-muted">
                     <span className="font-medium text-fg">The lesson:</span> {e.lesson}
                   </span>
                 </span>
-                <span className="sr-only">Upcoming episode. Opens the YouTube channel in a new tab</span>
+                <span className="sr-only">{isOut(e.out) ? 'Out now' : 'Coming soon'}. Opens the Instagram profile in a new tab</span>
               </a>
             </motion.li>
           ))}
